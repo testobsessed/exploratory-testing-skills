@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>a11y contrast</title>
+<style>
+  html, body { margin: 0; background: #fff; }
+  body { font: 16px/24px Arial, sans-serif; }
+  .bar { position: absolute; left: 40px; top: 40px; display: inline-block; padding: 12px 20px;
+         color: #fff; background-image: linear-gradient(to right, #000, #909090); white-space: nowrap; }
+  .safe { position: absolute; left: 40px; top: 120px; display: inline-block; padding: 12px 20px;
+          color: #fff; background-image: linear-gradient(to right, #000, #333); white-space: nowrap; }
+  .fade { position: absolute; left: 40px; top: 200px; padding: 8px 12px; color: #000; opacity: 0.5; }
+</style>
+</head>
+<body>
+<div class="bar" id="bar">White text over a gradient</div>
+<div class="safe" id="safe">White text on dark gradient</div>
+<p class="fade" id="fade" style="margin:0;background-image:linear-gradient(#fff,#ffe)">Half transparent black</p>
+</body>
+</html>

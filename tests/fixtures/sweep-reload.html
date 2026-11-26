@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>sweep reload</title>
+<style>body { margin: 0; font: 16px sans-serif; }</style>
+<script>
+  addEventListener('resize', () => {
+    if (innerWidth >= 700) location.reload();
+  });
+</script>
+</head>
+<body><p>This page reloads itself when the frame is very wide.</p></body>
+</html>

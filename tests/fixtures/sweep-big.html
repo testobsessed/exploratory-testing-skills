@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>sweep big</title>
+<style>
+  body { margin: 0; font: 16px sans-serif; }
+  .o { display: none; position: absolute; left: 0; top: 0; height: 2px; }
+  @media (min-width: 500px) and (max-width: 700px) { .o { display: block; width: 900px; } }
+  #flick { position: absolute; left: 0; top: 5px; width: 900px; height: 2px; }
+</style>
+</head>
+<body>
+<div id="flick"></div>
+<script>
+  for (let i = 0; i < 300; i += 1) {
+    const el = document.createElement('div');
+    el.className = 'o';
+    el.id = `c${i}`;
+    document.body.appendChild(el);
+  }
+  const flick = () => { document.getElementById('flick').style.display = innerWidth % 2 ? 'block' : 'none'; };
+  flick();
+  addEventListener('resize', flick);
+</script>
+</body>
+</html>

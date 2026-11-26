@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>sweep nav</title>
+<style>body { margin: 0; font: 16px sans-serif; }</style>
+<script>
+  addEventListener('resize', () => {
+    if (innerWidth >= 600) location.assign('/tests/fixtures/sweep-other.html');
+  });
+</script>
+</head>
+<body><p>This page leaves when the frame is wide.</p></body>
+</html>

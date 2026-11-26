@@ -31,7 +31,38 @@ Limites : le mock reflète la doc, pas le vrai back, donc il ne prouve rien sur 
 
 Si on les développe sur deux branches git, les deux partent de `feat/observe-visual`.
 
+## Outils construits le 2026-11-27
+
+Six outils, chacun avec ses tests dans `tests/`. Le mode d'emploi est dans `skills/observe-visual/references/visual-tools.md`.
+
+| Outil | Fichier | Piste |
+|-------|---------|-------|
+| Rectangles dans les sondes, régions à zoomer, recadrage annoté | `visual-probes.js` (`regions()`), `crop-regions.py` | 1 |
+| Harness de largeur | `width-harness.js`, `assets/width-harness.html` | 2 |
+| Balayage de largeurs | `width-sweep.js` | 2 |
+| Diff avant/après | `diff-captures.py` | 6 |
+| Contraste depuis les pixels, focus visible, reflow à 320 px | `pixel-contrast.py`, `a11y-probes.js` | 3 |
+| Horloge de session et couverture des charters | `exploratory-session-log/scripts/session-clock.py` | leçons Flashquizz |
+
+Choix faits :
+
+- Python et Pillow pour les outils d'image, au lieu de pixelmatch : pas de dépendance Node dans le skill.
+- Les outils d'image prennent des PNG en entrée, donc ils servent avec l'onglet Chrome connecté comme avec Playwright.
+- Le harness s'évalue dans un document de même origine qui n'est pas l'application (un `robots.txt`, une 404) : rien à déposer sur l'application.
+- `pixel-contrast.py` répond « incertain » dès que les pixels ne permettent pas de trancher. Un « sous le seuil » peut devenir un rapport de bug.
+
+Ce qui reste à faire sur ces outils :
+
+- Les essayer dans l'onglet Chrome connecté. Tous les tests passent par Playwright en mode sans fenêtre.
+- Identité stable d'un candidat d'une largeur à l'autre. Elle repose sur la description de l'élément : un texte qui change avec la largeur coupe un candidat en deux, des éléments identiques peuvent fusionner. Il faut un chemin DOM dans les sondes.
+- `nearMissEdges` compare les boîtes deux à deux : sur 600 cartes sœurs, `survey()` a mis plus de 170 secondes. Défaut antérieur aux outils.
+- `pixel-contrast.py` ne voit pas une ligne fine, de couleur proche du texte, située seulement sous les lettres.
+- Quatre fichiers frôlent 800 lignes (`visual-probes.js`, `width-sweep.js`, `diff-captures.py`, `pixel-contrast.py`). Le prochain ajout demandera de les découper.
+- Pas de verrou sur l'état de l'horloge si deux processus écrivent en même temps.
+
 ## Pistes d'amélioration du skill (recherche du 2026-11-26)
+
+Les pistes 1, 2, 3 et 6 sont faites (voir ci-dessus). Restent 4, 5, 7 et 8.
 
 Classées par valeur. Effort : S, M ou L.
 

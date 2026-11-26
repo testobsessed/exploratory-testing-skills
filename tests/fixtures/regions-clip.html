@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>regions clip</title>
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { font: 16px/18px sans-serif; }
+  .over { color: #fff; background-image: linear-gradient(#036, #069); }
+  #ell { position: absolute; left: 20px; top: 20px; width: 80px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  #wrap { position: absolute; left: 20px; top: 80px; width: 60px; height: 30px; overflow: hidden; background-image: linear-gradient(#036, #069); }
+  #inner { color: #fff; white-space: nowrap; }
+</style>
+</head>
+<body>
+<p id="ell" class="over" style="margin:0">A long sentence that does not fit in eighty pixels</p>
+<div id="wrap"><span id="inner">Another long sentence that does not fit in sixty</span></div>
+</body>
+</html>

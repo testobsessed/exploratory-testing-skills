@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>a11y reflow, passing</title>
+<style>
+  html, body { margin: 0; }
+  body { font: 16px/20px Arial, sans-serif; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .row > div { flex: 1 1 140px; background: #def; }
+  #tablescroll { overflow-x: auto; }
+  #tablescroll table { width: 800px; }
+  img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<p>A paragraph that wraps normally at narrow widths without any problem at all, even when it is long.</p>
+<div class="row"><div>One</div><div>Two</div><div>Three</div></div>
+<div id="tablescroll"><table><tr><td>data</td><td>table</td></tr></table></div>
+</body>
+</html>

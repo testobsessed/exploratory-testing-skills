@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>sweep signatures</title>
+<style>
+  body { margin: 0; font: 16px sans-serif; }
+  #t { position: absolute; top: 10px; left: 0; width: 20px; overflow: hidden; white-space: nowrap; }
+  .cell { position: absolute; left: 0; width: 300px; overflow: hidden; white-space: nowrap; }
+  .cell:nth-child(2) { top: 50px; }
+  .cell:nth-child(3) { top: 90px; }
+  @media (max-width: 399px) { .cell:nth-child(2) { width: 20px; } }
+  @media (max-width: 499px) { .cell:nth-child(3) { width: 20px; } }
+</style>
+</head>
+<body>
+<div id="t">x</div>
+<div class="cell">identical cell text</div>
+<div class="cell">identical cell text</div>
+<script>
+  const label = () => { document.getElementById('t').textContent = innerWidth < 500 ? 'short' : 'a much longer text'; };
+  label();
+  addEventListener('resize', label);
+</script>
+</body>
+</html>

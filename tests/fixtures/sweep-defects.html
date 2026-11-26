@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>sweep defects</title>
+<style>
+  body { margin: 0; font: 16px sans-serif; }
+  #clip { position: absolute; top: 20px; left: 0; width: 400px; overflow: hidden; white-space: nowrap; }
+  @media (max-width: 449px) { #clip { width: 100px; } }
+  #buy { position: absolute; top: 200px; left: 20px; }
+  #veil { display: none; position: fixed; top: 190px; left: 0; width: 200px; height: 50px; background: rgba(0, 0, 0, 0.2); }
+  @media (max-width: 639px) { #veil { display: block; } }
+  #flex { display: flex; gap: 10px; position: absolute; top: 300px; left: 0; width: 300px; }
+  .it { flex: 1; }
+  .bg { height: 30px; background: #9cf; }
+  .small { height: 30px; background: #fc9; }
+  @media (min-width: 500px) and (max-width: 700px) { .small { width: 30px; } }
+</style>
+</head>
+<body>
+<div id="clip">A headline that is wider than a narrow box</div>
+<button id="buy">Buy now</button>
+<div id="veil"></div>
+<div id="flex"><div class="it"><div class="bg"></div></div><div class="it"><div class="small"></div></div></div>
+</body>
+</html>

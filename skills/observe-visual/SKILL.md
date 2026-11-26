@@ -11,7 +11,7 @@ Treat the rendered screen as behavior. A layout that misaligns, cuts off text, o
 
 Exercise the real interface in a browser the explorer can drive. Prefer the user's path to the screen over a component rendered in isolation; explain the fidelity gap when a story, preview, or emulated device stands in.
 
-Do not rely on a screenshot alone for small defects. Measure rendered geometry with [scripts/visual-probes.js](scripts/visual-probes.js), look at a screenshot of the same state, and confirm each surprise with the other method. Read [references/visual-evidence.md](references/visual-evidence.md) before the first measurement, when choosing visual variations, or when reporting a visual finding.
+Do not rely on a screenshot alone for small defects. Measure rendered geometry with [scripts/visual-probes.js](scripts/visual-probes.js), look at a screenshot of the same state, and confirm each surprise with the other method. Read [references/visual-evidence.md](references/visual-evidence.md) before the first measurement, when choosing visual variations, or when reporting a visual finding. Read [references/visual-tools.md](references/visual-tools.md) when zooming on a candidate, changing width without resizing the window, sweeping widths, comparing two captures, or measuring contrast over an image, focus visibility, or reflow.
 
 Record the observation, with its rendering conditions, before interpreting it.
 

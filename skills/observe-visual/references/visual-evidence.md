@@ -8,7 +8,7 @@ A model reading a screenshot reliably notices gross problems (missing content, b
 
 1. **Measure** with the [probes](../scripts/visual-probes.js): evaluate the file in the page, then call `await visualProbes.survey('<selector>')` on the region under the charter. Call individual probes to follow a lead.
 2. **Look** at a screenshot of the same state to catch what geometry cannot express: wrong icon, unreadable image text, visual hierarchy, a mismatch with the mockup.
-3. **Confirm** each surprise with the other method. A near-miss edge gets an annotated or cropped screenshot; a suspicion from a screenshot gets a measurement.
+3. **Confirm** each surprise with the other method. A near-miss edge gets an annotated or cropped screenshot; a suspicion from a screenshot gets a measurement. Every candidate carries its box, and `visualProbes.regions()` turns candidates into regions to zoom on: see [visual tools](visual-tools.md).
 
 What the main probes catch:
 
@@ -16,7 +16,7 @@ What the main probes catch:
 - `unevenFill`: a grid or flex item whose visible box stops short of its track while a sibling fills its own, such as a control sized to its content next to a full-width field;
 - `clippedContent`, `overlappingText`, `horizontalOverflow`: content cut off, covered, or pushing the page sideways;
 - `coveredControls`: buttons and links whose centre sits under another element at the current scroll position, with the fixed or sticky layer that covers them;
-- `lowContrast`: text below the WCAG AA minimum (4.5:1, or 3:1 for large text), computed from the text colour, inherited opacity, and the translucent backgrounds behind it; text over an image, a gradient, or the browser's own dark canvas is listed under `unknownBackground`, to judge from a screenshot. `visualProbes.contrastRatio(foreground, background)` checks two CSS colours by hand;
+- `lowContrast`: text below the WCAG AA minimum (4.5:1, or 3:1 for large text), computed from the text colour, inherited opacity, and the translucent backgrounds behind it; text over an image, a gradient, or the browser's own dark canvas is listed under `unknownBackground`, to measure from a screenshot with `pixel-contrast.py`. `visualProbes.contrastRatio(foreground, background)` checks two CSS colours by hand;
 - `offScaleSpacing`: margins, paddings, and gaps outside the spacing scale;
 - `styleVariants`: instances of one component that render differently.
 
@@ -24,7 +24,7 @@ Probe results are candidates, not findings. `nearMissEdges` also reports boxes o
 
 Measure in a visible tab. A hidden or background tab can report a viewport 0 pixels wide; `settle()` warns when that happens.
 
-When the browser window cannot be made narrow enough, load the page in a same-origin iframe of the wanted size and call `visualProbes.installIn(iframe)` to measure inside it. Hosting the iframe on a static file of the same origin keeps the application's own code out of the outer page. The frame shares cookies and storage with the tab; record the fidelity gap (desktop browser, no touch, a classic scrollbar may narrow the layout).
+When the browser window cannot be made narrow enough, use the width harness: it shows the page in a same-origin frame of the wanted size and installs the probes inside it. The frame shares cookies and storage with the tab; record the fidelity gaps it reports (desktop browser, no touch, a classic scrollbar may narrow the layout). The same harness carries the width sweep, which finds defects that exist only on a range of widths without spending a session per width. Both are described in [visual tools](visual-tools.md), with the capture diff and the measured checks for contrast over images, focus visibility, and reflow.
 
 The probes only read the page. Injecting a third-party script such as axe-core for contrast checks adds code to the page under test; treat it as temporary instrumentation and follow the run's authorization for it.
 
