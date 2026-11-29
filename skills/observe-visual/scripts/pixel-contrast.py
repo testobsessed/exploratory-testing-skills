@@ -300,7 +300,9 @@ def parse_entries(text: str, space: str, cli_origin: dict | None) -> list[Entry]
     except RecursionError as error:
         raise ContrastError("entries input is nested too deeply to be a list of entries") from error
     items, origin = find_entries(data)
-    return [parse_entry(raw, i, space, cli_origin or origin) for i, raw in enumerate(items, start=1)]
+    # --origin overrides the position only; the devicePixelRatio of the result stays.
+    merged = {**(origin or {}), **(cli_origin or {})} or None
+    return [parse_entry(raw, i, space, merged) for i, raw in enumerate(items, start=1)]
 
 
 def parse_origin_option(text: str | None) -> dict | None:

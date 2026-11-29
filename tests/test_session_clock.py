@@ -280,6 +280,11 @@ class CharterTests(ClockTestCase):
         self.assertIn("Search filters", out)
         self.assertEqual(self.statuses()[1][1], "done")
 
+    def test_done_by_name_typed_with_extra_spaces(self) -> None:
+        code, _, err = self.run_cli("charter", "done", "Login   flow")
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual(self.statuses()[0][1], "done")
+
     def test_done_by_unique_prefix_case_insensitive(self) -> None:
         self.run_cli("charter", "done", "login")
         self.assertEqual(self.statuses()[0][1], "done")

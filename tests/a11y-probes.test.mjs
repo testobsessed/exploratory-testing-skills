@@ -476,3 +476,8 @@ test('the origin reports the window size, scrollbar included, next to the conten
   assert.deepEqual([origin.windowWidth, origin.windowHeight], origin.inner);
   assert.ok(origin.viewportWidth <= origin.windowWidth);
 }));
+
+test('reflow lists only the outermost offender when a narrow box sits between two wide ones', withPage('a11y-reflow-nested.html', async (page) => {
+  const result = await reflow(page);
+  assert.deepEqual(names(result.offenders), ['section#outer "inner"']);
+}, { width: 320 }));

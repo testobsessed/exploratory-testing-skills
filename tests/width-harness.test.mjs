@@ -652,3 +652,16 @@ test('a classic scrollbar takes part of the width and the outer scrollbar shrink
     await browser.close();
   }
 });
+
+test('open() on the same page with another fragment resolves instead of timing out', async () => {
+  await withNote(async (page) => {
+    const urls = await page.evaluate(async (url) => {
+      const first = await widthHarness.open(`${url}#a`, { width: 400, timeoutMs: 3000 });
+      const second = await widthHarness.open(`${url}#b`, { width: 500, timeoutMs: 3000 });
+      return [first.url, second.url, second.actual.width];
+    }, PAGE);
+    assert.match(urls[0], /#a$/);
+    assert.match(urls[1], /#b$/);
+    assert.equal(urls[2], 500);
+  });
+});

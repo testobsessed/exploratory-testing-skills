@@ -201,6 +201,14 @@
     }
   };
 
+  const withoutHash = (url) => url.split('#')[0];
+
+  // True when the frame shows target's document and target has a fragment.
+  const onlyFragmentChanges = (frame, target) => {
+    const win = sameOriginWindow(frame);
+    return Boolean(win && target.hash && withoutHash(win.location.href) === withoutHash(target.href));
+  };
+
   const frameWindow = (frame, action) => {
     const win = sameOriginWindow(frame);
     if (!win) throw fail('navigated-away', `cannot ${action}: the frame navigated to another origin or failed to load; call open(url, { width }) again`);
@@ -306,6 +314,9 @@
     // The sandbox applies to the next navigation, so set it before src.
     if (blockTopNavigation) frame.setAttribute('sandbox', SANDBOX);
     else frame.removeAttribute('sandbox');
+    // Only the fragment differs: that navigation stays in the document and fires no load
+    // event, so pass through about:blank to load the page afresh like any other open().
+    if (onlyFragmentChanges(frame, target)) await navigate(frame, () => { frame.src = 'about:blank'; }, timeoutMs);
     await navigate(frame, () => { frame.src = target.href; }, timeoutMs);
     assertReadable(frame, target.href);
     await settleFrame(frame, settleMs);

@@ -278,7 +278,7 @@ def list_charters(state: RunState) -> str:
 
 def resolve_charter(state: RunState, ref: str) -> int:
     known = f"known charters:\n{list_charters(state)}"
-    ref = ref.strip()
+    ref = " ".join(ref.split())  # names are stored with whitespace collapsed (clean_name)
     if ref.isascii() and ref.isdigit():
         index = int(ref) - 1
         if 0 <= index < len(state.charters):

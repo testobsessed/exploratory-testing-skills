@@ -749,6 +749,13 @@ class OriginTests(PixelContrastCase):
         result = {"low": [], "unknownBackground": [self.slim(box, scale=2)], "origin": self.origin(devicePixelRatio=2)}
         self.assertEqual(self.results(shot, result)[0]["dpr"], 2)
 
+    def test_origin_option_keeps_the_dpr_of_the_result(self) -> None:
+        shot, box = self.scene(scale=2)
+        result = {"low": [], "unknownBackground": [self.slim(box, scale=2)], "origin": self.origin(devicePixelRatio=2)}
+        item = self.results(shot, result, "--origin", "30,20,0,0")[0]
+        self.assertEqual(item["dpr"], 2)
+        self.assertTrue(all(abs(a - b) <= 1 for a, b in zip(item["box"], box)))
+
 
 if __name__ == "__main__":
     unittest.main()

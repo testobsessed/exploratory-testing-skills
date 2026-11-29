@@ -218,7 +218,11 @@
       .filter(({ extent }) => extent[2] + scrollX > layoutWidth + EDGE_TOLERANCE)
       .map((item) => ({ ...item, left: item.extent[0] + scrollX, right: item.extent[2] + scrollX }));
     const members = new Set(out.map(({ el }) => el));
-    return out.filter(({ el }) => !members.has(el.parentElement));
+    const hasMemberAbove = (el) => {
+      for (let p = el.parentElement; p; p = p.parentElement) if (members.has(p)) return true;
+      return false;
+    };
+    return out.filter(({ el }) => !hasMemberAbove(el));
   };
 
   // Text boxes of everything rendered, measured once for all containers.
