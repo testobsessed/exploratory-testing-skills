@@ -1,0 +1,49 @@
+<!doctype html>
+<!--
+  WARNING: this file must not be left deployed on an application origin. It
+  frames any same-origin path given in its query string, so remove it as soon as
+  the exploration is over.
+
+  Host page for the width harness. Serve it on the application's origin (when
+  authorized), next to width-harness.js, and open
+    width-harness.html?url=/path/to/page&width=390&height=800
+  If the script is served elsewhere, change the src below, or evaluate
+  scripts/width-harness.js in this page by hand: the page adopts the frame by id
+  and does not duplicate any logic.
+  After the page settles, evaluate visual-probes.js here and call
+  widthHarness.probes(). window.widthHarnessReady resolves with the conditions.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>width harness</title>
+<style>
+  body { margin: 0; font: 12px/24px sans-serif; background: #e8e8e8; }
+  #width-harness-bar { height: 24px; padding: 0 8px; overflow: hidden; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="width-harness-bar">width harness: <span id="width-harness-status">waiting for ?url=&amp;width=</span></div>
+<iframe id="width-harness-frame" title="page under test"></iframe>
+<script src="../scripts/width-harness.js"></script>
+<script>
+(function startFromQuery() {
+  const params = new URLSearchParams(location.search);
+  const status = document.getElementById('width-harness-status');
+  const show = (text) => { status.textContent = text; };
+  if (!globalThis.widthHarness) {
+    show('width-harness.js did not load: fix the script src or evaluate the script here');
+    return;
+  }
+  if (!params.has('url')) return;
+  const options = { width: Number(params.get('width')) };
+  if (params.has('height')) options.height = Number(params.get('height'));
+  globalThis.widthHarnessReady = widthHarness.open(params.get('url'), options).then((conditions) => {
+    show(`${conditions.actual.width}x${conditions.actual.height} ${conditions.url}`);
+    return conditions;
+  });
+  globalThis.widthHarnessReady.catch((error) => show(error.message));
+}());
+</script>
+</body>
+</html>

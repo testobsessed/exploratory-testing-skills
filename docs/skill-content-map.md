@@ -1,6 +1,6 @@
 # Existing Content Map
 
-The twelve primary skills comprise ten focused capabilities and two session coordinators. The legacy log-exploration entry point and resources remain for compatibility. This map identifies the maintained owner of each capability.
+The thirteen primary skills comprise eleven focused capabilities and two session coordinators. The legacy log-exploration entry point and resources remain for compatibility. This map identifies the maintained owner of each capability.
 
 | Original material | New home | Coverage and gaps |
 |---|---|---|
@@ -11,6 +11,7 @@ The twelve primary skills comprise ten focused capabilities and two session coor
 | Evidence and oracles: explicit oracle patterns | work-with-oracles | Fallibility, comparisons, oracle authority, product questions |
 | Experiment design: comparisons, asynchronous behavior, data across surfaces, surprises | design-experiments | Comparisons and steering, including conditional fixed-input repetitions for materially variable outputs |
 | Prefer behavioral evidence; evidence fidelity, claim strength, finding layers | observe-behavior | Faithful surfaces, observations versus interpretations, calibrated claims |
+| Rendered presentation: layout, spacing, containment, contrast, mockup fidelity | observe-visual | Visual oracles, read-only geometry probes paired with screenshots, rendering conditions as variables; a script server, a width harness and sweep, and focus visibility and reflow checks; web interfaces only so far |
 | Domain context | research-domain | Question-driven, cache-first research; initial five-minute ceiling within enclosing budgets; caller-requested follow-up only; persistence independent of research authority |
 | Session logging and coverage | exploratory-session-log | Self-contained basic logging; optional shared-record guidance, completed example, and coverage ledger; run reports capped at 1,000 words |
 | Bug reporting | report-bugs | Authoritative observation/report criteria, concise reproduction and evidence; reviewer owns severity and priority |

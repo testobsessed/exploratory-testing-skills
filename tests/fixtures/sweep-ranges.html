@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>sweep ranges</title>
+<style>
+  body { margin: 0; font: 16px sans-serif; }
+  #wide { display: none; height: 10px; }
+  @media (min-width: 500px) and (max-width: 700px) { #wide { display: block; width: 900px; } }
+  .label { position: absolute; top: 120px; white-space: nowrap; }
+  #alpha { left: 10px; }
+  #beta { left: 220px; }
+  @media (max-width: 399px) { #beta { left: 40px; } }
+  .box { position: absolute; width: 100px; height: 30px; background: #ccc; }
+  #m1 { left: 20px; top: 300px; }
+  #m2 { left: 23px; top: 340px; }
+  #faint { position: absolute; left: 20px; top: 400px; color: #bbb; }
+</style>
+</head>
+<body>
+<div id="wide"></div>
+<span class="label" id="alpha">Alpha label text</span>
+<span class="label" id="beta">Beta label text</span>
+<div class="box" id="m1"></div>
+<div class="box" id="m2"></div>
+<p id="faint">faint text</p>
+</body>
+</html>

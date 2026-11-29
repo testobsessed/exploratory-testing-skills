@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>a11y reflow, failing</title>
+<style>
+  html, body { margin: 0; }
+  body { font: 16px/20px Arial, sans-serif; }
+  #wide { width: 600px; height: 40px; background: #cde; }
+  #grid { width: 700px; border-collapse: collapse; }
+  #grid td { border: 1px solid #888; padding: 2px; }
+  #scroller { width: 100%; overflow-x: auto; }
+  #scroller div { width: 900px; height: 30px; background: #def; white-space: nowrap; }
+  #cut { width: 200px; overflow: hidden; white-space: nowrap; background: #fed; }
+  #ell { width: 150px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: #fed; }
+  #tablescroll { width: 100%; overflow-x: auto; }
+  #tablescroll table { width: 800px; border-collapse: collapse; }
+</style>
+</head>
+<body>
+<div id="wide">A block fixed at 600 px</div>
+<table id="grid"><tr><td>one</td><td>two</td><td>three</td></tr></table>
+<div id="scroller"><div>A row that scrolls sideways inside its own container</div></div>
+<div id="cut">This sentence is much longer than its two hundred pixel box and is simply cut</div>
+<div id="ell">This sentence is also longer than its box but ends with an ellipsis</div>
+<div id="tablescroll"><table><tr><td>a data</td><td>table</td></tr></table></div>
+<p id="word" style="margin:0">Short text</p>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>probes overflow</title>
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { font: 16px/20px sans-serif; }
+</style>
+</head>
+<body>
+<div id="carousel" style="position:relative;overflow:hidden;width:300px;height:40px">
+  <div id="slide" style="position:absolute;left:2000px;top:0;width:100px;height:20px;background:#eee">slide</div>
+</div>
+<div id="wide" style="width:3000px;height:20px;background:#ccc">wide</div>
+<div id="head" style="width:200px;height:20px;background:#ddd">head</div>
+<div id="frac" style="padding-top:7.6px;padding-bottom:8px">fractional padding</div>
+</body>
+</html>

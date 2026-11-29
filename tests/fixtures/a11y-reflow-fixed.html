@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>a11y reflow, off-canvas fixed drawer</title>
+<style>
+  html, body { margin: 0; }
+  body { font: 16px/20px Arial, sans-serif; }
+  #drawer { position: fixed; top: 0; right: -500px; width: 400px; height: 200px; background: #eee; }
+  #drawer p { margin: 0; width: 380px; }
+</style>
+</head>
+<body>
+<p>A fluid paragraph that wraps normally.</p>
+<div id="drawer"><p>First item in the drawer</p><p><a href="#x">A link in the drawer</a></p></div>
+</body>
+</html>

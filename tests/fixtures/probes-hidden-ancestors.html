@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>probes hidden ancestors</title>
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { font: 16px/20px sans-serif; background: #fff; }
+  p { margin: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="contents" style="display:contents">
+  <p id="in-contents" style="color:#ccc">faint in contents</p>
+</div>
+<div id="anchor" style="position:absolute;left:0;top:100px;width:0;height:0">
+  <p id="in-anchor" style="position:absolute;left:0;top:0;width:200px;color:#ddd">faint in anchor</p>
+</div>
+<div class="sr-only"><span id="in-sr" style="color:#eee">screen reader only</span></div>
+<div id="tiny" style="position:absolute;left:0;top:200px;width:1px;height:1px;overflow:hidden">
+  <span id="in-tiny" style="color:#eee">clipped by a tiny box</span>
+</div>
+</body>
+</html>

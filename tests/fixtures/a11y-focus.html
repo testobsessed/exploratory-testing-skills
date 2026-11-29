@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>a11y focus</title>
+<style>
+  html, body { margin: 0; background: #fff; }
+  body { font: 16px/20px Arial, sans-serif; }
+  button { position: absolute; box-sizing: border-box; width: 120px; height: 40px; background: #eee; border: 1px solid #888; }
+  #ring { left: 40px; top: 40px; }
+  #ring:focus-visible { outline: 3px solid #f0f; outline-offset: 2px; }
+  #bare { left: 40px; top: 240px; outline: none; }
+  #bare:focus, #bare:focus-visible { outline: none; }
+</style>
+</head>
+<body>
+<button id="ring">Ringed</button>
+<button id="bare">Bare</button>
+</body>
+</html>

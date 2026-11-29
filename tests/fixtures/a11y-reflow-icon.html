@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>a11y reflow, small media inside a wide block</title>
+<style>
+  html, body { margin: 0; }
+  body { font: 16px/20px Arial, sans-serif; }
+  .wide { width: 600px; height: 30px; background: #cde; margin-bottom: 4px; }
+  #holdstable { overflow: visible; }
+  #holdstable table { width: 700px; border-collapse: collapse; }
+</style>
+</head>
+<body>
+<div id="icon" class="wide">Wide text <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4"/></svg></div>
+<div id="inlinecode" class="wide">Wide text <code>x</code></div>
+<div id="roleimg" class="wide">Wide text <span role="img" aria-label="star">*</span></div>
+<div id="holdstable"><table><tr><td>a wide</td><td>data table</td></tr></table></div>
+</body>
+</html>
