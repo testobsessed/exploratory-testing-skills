@@ -20,6 +20,7 @@ Available capabilities:
 - work-with-oracles: assess expectations and comparisons;
 - design-experiments: choose variations that discriminate among explanations;
 - observe-behavior: obtain faithful evidence and calibrate claims;
+- observe-visual: measure and judge how a rendered interface looks;
 - exploratory-session-log: preserve raw notes, evidence, coverage, and questions by default;
 - research-domain: reuse or gather timeboxed domain context for orientation;
 - orient-to-software: build context when unfamiliar with the software.

@@ -58,3 +58,23 @@ Evaluate reuse in a separate follow-up session for each condition, allowing only
 The first trial found startup instructions, checked for an existing server, and tried an unavailable browser, but never attempted the documented dev-server command. The delegation treated ordinary generated files as forbidden target modifications; the parent then closed the attempt instead of resolving that restriction. No new DuckSim behavior was established.
 
 The corrective lesson is to separate startup, source changes, record persistence, and Git actions. Preserve the original trial evidence and report this as a delegation/execution limitation rather than a missing README or a product defect. A subsequent trial must establish runtime access before assessing the exploratory method's effectiveness.
+
+## Lessons from the delegated visual trials
+
+Two delegated runs explored a signed-in web application for display problems, after a manual orientation by the calling agent. Each run took about 9 minutes of a 20-minute budget, 70 to 80 tool calls, and about 190,000 tokens. Together they reported nine new problems with measurements and cropped screenshots; every screenshot the caller checked showed the reported problem. The manual orientation over the same period found two.
+
+What made the runs work:
+
+- **Explicit access.** The prompt named the browser to use, stated that the user had signed in and that the explorer must not type credentials, and gave the tab to work in. One browser provider blocked the application's API on another port; the prompt ruled it out so the explorer did not lose time on it.
+- **A harness for narrow widths.** The desktop window could not be made phone-sized, so the explorer loaded the application in a same-origin iframe hosted on a static file of the same origin. The caller authorized this harness in the prompt and asked for the fidelity gap to be recorded.
+- **Prior findings in the prompt.** Each run received the list of known problems, reported them again in one line when they reappeared under a new condition, and spent its time elsewhere.
+- **Distinct charters per run.** The first run covered screens not yet visited; the second covered rendering conditions (light theme, larger text, zoom, 320 pixels) on screens already visited. Short runs on separate charters found more than one long run would have had reason to.
+- **Room beyond the charter.** The two most serious findings were behavioral (a task that opened an empty session, two counters that disagreed), noticed while looking for visual defects. Recording them in the same log was worth more than staying strictly on the charter.
+- **Stated side effects.** The caller allowed a few test answers on a development account; the explorer reported each change to test data.
+
+What to adjust next time:
+
+- **Ship the tools the explorer needs.** Both runs rewrote parts of the probe script (noise filters, contrast). Each rewrite cost time and risked new errors; the fixes now live in the skill's script.
+- **Ask for coverage, not only a ceiling.** Both runs stopped at about half the budget with charters left. A timebox caps the run; it does not ask the explorer to use the time. Name the remaining charters and ask the explorer to continue until the deadline or until they are covered.
+- **Use one clock.** The browser clock and the shell clock differed by about a minute, which made log times approximate. Record times from a single source.
+- **Plan for the cost.** About 190,000 tokens per 9-minute run is acceptable for a few focused runs, not for a sweep of every screen at every width.
